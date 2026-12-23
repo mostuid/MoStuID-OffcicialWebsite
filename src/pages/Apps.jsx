@@ -53,7 +53,7 @@ export function AppsTabSection() {
             Unduh aplikasi buatan Kami.
           </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 max-w-5xl mx-auto gap-6 px-4 sm:px-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full max-w-7xl mx-auto gap-6 px-4 sm:px-0">
           {[
             {
               title: "Tap Jual Apps",
@@ -68,13 +68,14 @@ export function AppsTabSection() {
             {
               title: "Habitezra",
               desc: "Habitezra membantu Anda membangun kebiasaan positif melalui target harian, pengingat rutin, dan ringkasan progres yang mudah dipahami. Pantau konsistensi Anda dan rayakan setiap pencapaian kecil.",
-              link: "https://drive.google.com/drive/folders/1MIgIFMkl8woUq47iv1AAsPbAbhyboU6r?usp=sharing",
-              btnText: "Download App",
+              link: "https://drive.google.com/file/d/10lA1ffIkuedD7Jw0Txw-CC1QoNvljUUK/view?usp=sharing",
+              btnText: "Download APK",
               tags: ["APK", "Android"],
               icon: (
                 <img src={habitezraIcon} alt="Habitezra Logo" loading="lazy" className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_4px_20px_rgba(255,85,0,0.15)] group-hover:scale-105 transition-transform duration-500 rounded-3xl" />
               )
-            }
+            },
+            {}
           ].map((item, idx) => {
             const isActive = !!item.link;
             return (
@@ -114,7 +115,7 @@ export function AppsTabSection() {
                           {item.desc}
                         </p>
 
-                        <div className="mt-auto flex flex-col sm:flex-row gap-4 justify-center">
+                        <div className="mt-auto flex flex-row flex-wrap gap-2 sm:gap-3 justify-center">
                           <button onClick={(e) => {
                             e.stopPropagation();
                             setSelectedApp(item.displayTitle || item.title);
@@ -126,7 +127,9 @@ export function AppsTabSection() {
                               update(appRef, { views: increment(1) }).catch(console.error);
                             }
                           }}
-                            className="w-full sm:w-auto px-8 py-3.5 bg-neutral-800/80 hover:bg-neutral-700/80 text-white font-chivo font-bold rounded-xl text-sm uppercase tracking-wider transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-3 border border-white/10 group/spec">
+                            aria-label={`Spesifikasi ${item.displayTitle || item.title}`}
+                            title="Spesifikasi"
+                            className="min-h-11 px-3 py-2 bg-neutral-800/80 hover:bg-neutral-700/80 text-white rounded-xl text-xs font-chivo font-bold uppercase tracking-wide transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 border border-white/10 group/spec">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5 group-hover/spec:rotate-12 transition-transform duration-300">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
                             </svg>
@@ -142,7 +145,9 @@ export function AppsTabSection() {
                             }
                             window.open(item.link, "_blank");
                           }}
-                            className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#FF5500] to-[#e64a00] hover:from-[#ff661a] hover:to-[#ff5500] text-white font-chivo font-bold rounded-xl text-sm uppercase tracking-wider transition-all duration-300 active:scale-[0.98] shadow-lg shadow-[#FF5500]/20 group-hover:shadow-[0_0_30px_rgba(255,85,0,0.4)] flex items-center justify-center gap-3 border border-[#FF5500]/50 relative overflow-hidden group/btn">
+                            aria-label={`Unduh ${item.displayTitle || item.title}`}
+                            title={item.btnText}
+                            className="min-h-11 px-3 py-2 bg-gradient-to-r from-[#FF5500] to-[#e64a00] hover:from-[#ff661a] hover:to-[#ff5500] text-white rounded-xl text-xs font-chivo font-bold uppercase tracking-wide transition-all duration-300 active:scale-[0.98] shadow-lg shadow-[#FF5500]/20 group-hover:shadow-[0_0_30px_rgba(255,85,0,0.4)] flex items-center justify-center gap-2 border border-[#FF5500]/50 relative overflow-hidden group/btn">
                             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-out"></div>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5 relative z-10 group-hover/btn:-translate-y-1 transition-transform duration-300">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -179,18 +184,18 @@ export function AppsTabSection() {
             <h3 className="text-2xl font-poppins font-bold text-white mb-6">Spesifikasi {selectedApp}</h3>
             {selectedApp === "Habitezra" ? (
               <div className="space-y-4 text-neutral-300 text-sm font-poppins">
-                <p className="text-neutral-400">Spesifikasi konsep, menunggu konfirmasi pengembang.</p>
                 {[
-                  ["Kategori", "Produktivitas"],
-                  ["Fitur utama", "Target, pengingat, dan statistik kebiasaan"],
-                  ["Versi konsep", "1.0.0"],
-                  ["Distribusi", "Google Drive"]
+                  ["Versi", "1.0.0"],
+                  ["Ukuran", "~ 35 MB"],
+                  ["OS Minimum", "Android 8.0 (Oreo)"],
+                  ["Developer", "Mostanir Studios"]
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4 border-b border-white/10 pb-3">
                     <span className="text-neutral-500">{label}</span>
                     <span className="font-semibold text-white text-right">{value}</span>
                   </div>
                 ))}
+                <p className="text-xs text-neutral-500">Spesifikasi draf, menunggu konfirmasi pengembang.</p>
               </div>
             ) : <div className="space-y-4 text-neutral-300 text-sm font-poppins">
               <div className="flex justify-between border-b border-white/10 pb-3">
