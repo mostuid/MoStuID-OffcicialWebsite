@@ -176,7 +176,7 @@ export function AppsTabSection() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal}></div>
           <div className="relative bg-[#1a1a1a] border border-white/10 rounded-3xl p-8 max-w-lg w-full shadow-2xl animate-slide-up">
-            <button onClick={closeModal} className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors">
+            <button onClick={closeModal} aria-label="Tutup spesifikasi" className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -188,14 +188,13 @@ export function AppsTabSection() {
                   ["Versi", "1.0.0"],
                   ["Ukuran", "106,7 MB"],
                   ["OS Minimum", "Android 8.0 (Oreo)"],
-                  ["Developer", "Mostanir Studios"]
+                  ["Developer", "Bang Eija | Founder MoStu.id"]
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4 border-b border-white/10 pb-3">
                     <span className="text-neutral-500">{label}</span>
                     <span className="font-semibold text-white text-right">{value}</span>
                   </div>
                 ))}
-                <p className="text-xs text-neutral-500">Spesifikasi draf, menunggu konfirmasi pengembang.</p>
               </div>
             ) : <div className="space-y-4 text-neutral-300 text-sm font-poppins">
               <div className="flex justify-between border-b border-white/10 pb-3">
@@ -204,7 +203,7 @@ export function AppsTabSection() {
               </div>
               <div className="flex justify-between border-b border-white/10 pb-3">
                 <span className="text-neutral-500">Ukuran</span>
-                <span className="font-semibold text-white">~ 96,0 MB</span>
+                <span className="font-semibold text-white">96,0 MB</span>
               </div>
               <div className="flex justify-between border-b border-white/10 pb-3">
                 <span className="text-neutral-500">OS Minimum</span>
@@ -215,11 +214,6 @@ export function AppsTabSection() {
                 <span className="font-semibold text-white">Bang Eija | Founder MoStu.id</span>
               </div>
             </div>}
-            <div className="mt-8">
-              <button onClick={closeModal} className="w-full py-3.5 bg-gradient-to-r from-[#FF5500] to-[#e64a00] hover:from-[#ff661a] hover:to-[#ff5500] text-white font-chivo font-bold rounded-xl text-sm uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#FF5500]/20">
-                Tutup
-              </button>
-            </div>
           </div>
         </div>
       )}
