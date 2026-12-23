@@ -160,6 +160,8 @@ function App() {
   }, [isMobileMenuOpen]);
 
   const [showHeader, setShowHeader] = useState(true);
+  const [isBrandCentered, setIsBrandCentered] = useState(true);
+  const [isHamburgerHidden, setIsHamburgerHidden] = useState(true);
   const lastScrollY = useRef(0);
   const [isShiny, setIsShiny] = useState(false);
   const [mouseOpacity, setMouseOpacity] = useState(1);
@@ -181,6 +183,10 @@ function App() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
+      const isAtPageTop = currentScrollY <= 60;
+      setIsBrandCentered(isMobileViewport && isAtPageTop);
+      setIsHamburgerHidden(isMobileViewport && isAtPageTop);
       if (currentScrollY > lastScrollY.current && currentScrollY > 60) {
         setShowHeader(false);
       } else {
@@ -351,7 +357,7 @@ function App() {
             <>
               {/* NAVBAR HEADER */}
               <header
-                className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-[100px] transition-all duration-500 w-[95%] max-w-[80%] ${showHeader ? "translate-y-0 opacity-100" : "-translate-y-[150%] opacity-0"
+                className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-[100px] transition-all duration-500 w-[95%] max-w-[80%] translate-y-0 opacity-100 ${showHeader ? "md:translate-y-0 md:opacity-100" : "md:-translate-y-[150%] md:opacity-0"
                   }`}
               >
                 <div className="absolute inset-0 rounded-[100px] bg-gradient-to-r from-[#FF5500]/5 via-white/5 to-[#FF5500]/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(255,85,0,0.08)] overflow-hidden">
@@ -361,10 +367,10 @@ function App() {
                   <div className="absolute bottom-0 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-[#FF5500]/30 to-transparent" />
                 </div>
 
-                <div className="relative px-6 md:px-8 py-3 flex justify-between items-center">
+                <div className="relative px-6 md:px-8 py-3 flex justify-end md:justify-between items-center">
                   {/* LOGO */}
                   <div
-                    className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none group"
+                    className={`absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-500 ease-in-out ${isBrandCentered ? "left-1/2 -translate-x-1/2" : "left-6 translate-x-0"} md:static md:translate-x-0 md:translate-y-0 flex items-center gap-2 sm:gap-3 cursor-pointer select-none group`}
                     onClick={() => {
                       ubahTabNavigasi("home");
                     }}
@@ -413,7 +419,9 @@ function App() {
                   {/* TOMBOL MOBILE */}
                   <button
                     onClick={toggleMenu}
-                    className="md:hidden flex flex-col items-center justify-center gap-[6px] w-8 h-8 bg-transparent border-none cursor-pointer select-none focus:outline-none relative"
+                    className={`md:hidden flex flex-col items-center justify-center gap-[6px] w-8 h-8 bg-transparent border-none cursor-pointer select-none focus:outline-none relative transition-[opacity,transform] duration-500 ease-in-out ${isHamburgerHidden ? "opacity-0 translate-x-2 pointer-events-none" : "opacity-100 translate-x-0"}`}
+                    tabIndex={isHamburgerHidden ? -1 : 0}
+                    aria-hidden={isHamburgerHidden}
                     aria-label="Toggle Menu"
                   >
                     <span className={`block h-[2.5px] bg-[#FF5500] rounded-full ${isMobileMenuOpen
@@ -549,7 +557,7 @@ function Footer({ setActiveTab, scrollToSection }) {
       <div className="w-[95%] max-w-[80%] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4">
           <div
-            className="flex items-center gap-3 cursor-pointer"
+            className="flex flex-col md:flex-row items-center gap-3 cursor-pointer"
             onClick={() => {
               setActiveTab("home");
               setTimeout(() => {
@@ -560,7 +568,7 @@ function Footer({ setActiveTab, scrollToSection }) {
             <div className="h-12 flex items-center justify-center">
               <img src={logoImg} alt="MoStu Logo" className="h-full w-auto object-contain" />
             </div>
-            <div className="flex flex-col items-start justify-center">
+            <div className="flex flex-col items-center md:items-start justify-center">
               <span className="font-semibold text-sm sm:text-base text-white leading-tight">Mostanir Studios</span>
               <span className="font-mono text-[10px] sm:text-xs text-[#FF5500] tracking-wide whitespace-nowrap">Digital &amp; Creative Agency</span>
             </div>
