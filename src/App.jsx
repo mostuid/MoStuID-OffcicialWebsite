@@ -169,13 +169,24 @@ function App() {
     let frame = 0;
     let centered = window.scrollY <= 60;
     let headerVisible = true;
+    let scrollDirection = 0;
+    let directionDistance = 0;
 
     const updateHeader = () => {
       frame = 0;
       const currentScrollY = window.scrollY;
       if (mobileViewport.matches) {
-        // Separate thresholds prevent repeated changes near the top.
-        const nextCentered = centered ? currentScrollY < 76 : currentScrollY <= 48;
+        const delta = currentScrollY - lastScrollY.current;
+        const direction = Math.sign(delta);
+        if (direction && direction !== scrollDirection) {
+          scrollDirection = direction;
+          directionDistance = 0;
+        }
+        directionDistance += Math.abs(delta);
+        let nextCentered = centered;
+        if (directionDistance >= 8) {
+          nextCentered = scrollDirection > 0;
+        }
         if (nextCentered !== centered) {
           centered = nextCentered;
           setIsBrandCentered(centered);
