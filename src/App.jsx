@@ -364,12 +364,15 @@ function App() {
                 <div className="relative px-6 md:px-8 py-3 flex justify-between items-center">
                   {/* LOGO */}
                   <div
-                    className="flex items-center cursor-pointer select-none group"
+                    className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none group"
                     onClick={() => {
                       ubahTabNavigasi("home");
                     }}
                   >
-                    <img src={logoImg} alt="MoStu Logo" className="h-7 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 cursor-pointer" />
+                    <img src={logoImg} alt="MoStu Logo" className="h-8 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 cursor-pointer" />
+                    <span className="text-left text-white font-semibold text-xs sm:text-base" style={{ lineHeight: 1 }}>
+                      Mostanir<br />Studios
+                    </span>
                   </div>
 
                   {/* NAV LINK DESKTOP */}
@@ -546,7 +549,7 @@ function Footer({ setActiveTab, scrollToSection }) {
       <div className="w-[95%] max-w-[80%] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4">
           <div
-            className="flex items-end gap-3 cursor-pointer"
+            className="flex items-center gap-3 cursor-pointer"
             onClick={() => {
               setActiveTab("home");
               setTimeout(() => {
@@ -557,9 +560,9 @@ function Footer({ setActiveTab, scrollToSection }) {
             <div className="h-12 flex items-center justify-center">
               <img src={logoImg} alt="MoStu Logo" className="h-full w-auto object-contain" />
             </div>
-            <div className="flex flex-col items-start justify-end translate-y-[2px]">
-              <span className="font-mono text-[10px] sm:text-xs text-white uppercase tracking-widest mb-0.5">Digital &</span>
-              <span className="font-mono text-[10px] sm:text-xs text-[#FF5500] uppercase tracking-widest">Creative Agency</span>
+            <div className="flex flex-col items-start justify-center">
+              <span className="font-semibold text-sm sm:text-base text-white leading-tight">Mostanir Studios</span>
+              <span className="font-mono text-[10px] sm:text-xs text-[#FF5500] tracking-wide whitespace-nowrap">Digital &amp; Creative Agency</span>
             </div>
           </div>
           <p className="text-neutral-500 text-xs font-light max-w-sm leading-relaxed">
