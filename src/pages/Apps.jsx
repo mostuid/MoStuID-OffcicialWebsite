@@ -186,7 +186,7 @@ export function AppsTabSection() {
               <div className="space-y-4 text-neutral-300 text-sm font-poppins">
                 {[
                   ["Versi", "1.0.0"],
-                  ["Ukuran", "~ 35 MB"],
+                  ["Ukuran", "106,7 MB"],
                   ["OS Minimum", "Android 8.0 (Oreo)"],
                   ["Developer", "Mostanir Studios"]
                 ].map(([label, value]) => (
