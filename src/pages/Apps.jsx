@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import tapJualIcon from '../assets/tap-jual-app-icon.png';
+import habitezraIcon from '../assets/Habitezra-Logo.png';
 import { db } from '../firebase';
 import { ref, increment, update } from 'firebase/database';
 
 export function AppsTabSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedApp, setSelectedApp] = useState("Tap Jual");
   const clickedViews = useRef(new Set());
   const clickedDownloads = useRef(new Set());
 
@@ -55,6 +57,7 @@ export function AppsTabSection() {
           {[
             {
               title: "Tap Jual Apps",
+              displayTitle: "Tap Jual",
               desc: "Tap Jual adalah aplikasi kasir dan pembukuan berbasis Android yang membantu usaha kecil hingga menengah dalam pencatatan transaksi, mengelola keuangan, mencetak struk, hingga membuat laporan penjualan harian, bulanan serta tahunan dengan sangat mudah dan praktis.",
               link: "https://drive.usercontent.google.com/download?id=1vDqx14vVg9EW1mUyLz3kyR99oGEuOYgC&export=download&authuser=0&confirm=t&uuid=a1f768b5-13d8-4fc4-83f4-03f4fc2c64ca&at=AMrWOn31_PNNC2f6q6o9cj2I-ymj:1791593083872",
               btnText: "Download APK",
@@ -63,7 +66,14 @@ export function AppsTabSection() {
               )
             },
             {
-              // Card coming soon
+              title: "Habitezra",
+              desc: "Habitezra membantu Anda membangun kebiasaan positif melalui target harian, pengingat rutin, dan ringkasan progres yang mudah dipahami. Pantau konsistensi Anda dan rayakan setiap pencapaian kecil.",
+              link: "https://drive.google.com/drive/folders/1MIgIFMkl8woUq47iv1AAsPbAbhyboU6r?usp=sharing",
+              btnText: "Download App",
+              tags: ["APK", "Android"],
+              icon: (
+                <img src={habitezraIcon} alt="Habitezra Logo" loading="lazy" className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_4px_20px_rgba(255,85,0,0.15)] group-hover:scale-105 transition-transform duration-500 rounded-3xl" />
+              )
             }
           ].map((item, idx) => {
             const isActive = !!item.link;
@@ -89,11 +99,12 @@ export function AppsTabSection() {
 
                         <div className="flex flex-col items-center md:items-start">
                           <h3 className="font-poppins font-bold text-3xl transition-colors duration-300 text-white group-hover:text-[#FF5500] mb-3 text-center md:text-left">
-                            {item.title}
+                            {item.displayTitle || item.title}
                           </h3>
                           <div className="flex items-center justify-center md:justify-start gap-2">
-                            <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono text-neutral-300 uppercase tracking-widest backdrop-blur-sm">APK</span>
-                            <span className="px-3 py-1 bg-[#FF5500]/10 border border-[#FF5500]/20 rounded-full text-[10px] font-mono text-[#FF5500] uppercase tracking-widest backdrop-blur-sm">Android</span>
+                            {(item.tags || ["APK", "Android"]).map((tag, tagIndex) => (
+                              <span key={tag} className={`px-3 py-1 border rounded-full text-[10px] font-mono uppercase tracking-widest backdrop-blur-sm ${tagIndex === 0 ? "bg-white/5 border-white/10 text-neutral-300" : "bg-[#FF5500]/10 border-[#FF5500]/20 text-[#FF5500]"}`}>{tag}</span>
+                            ))}
                           </div>
                         </div>
                       </div>
@@ -106,6 +117,7 @@ export function AppsTabSection() {
                         <div className="mt-auto flex flex-col sm:flex-row gap-4 justify-center">
                           <button onClick={(e) => {
                             e.stopPropagation();
+                            setSelectedApp(item.displayTitle || item.title);
                             setIsModalOpen(true);
                             const appKey = item.title.replace(/\s+/g, '');
                             if (!clickedViews.current.has(appKey)) {
@@ -164,8 +176,23 @@ export function AppsTabSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h3 className="text-2xl font-poppins font-bold text-white mb-6">Spesifikasi Tap Jual</h3>
-            <div className="space-y-4 text-neutral-300 text-sm font-poppins">
+            <h3 className="text-2xl font-poppins font-bold text-white mb-6">Spesifikasi {selectedApp}</h3>
+            {selectedApp === "Habitezra" ? (
+              <div className="space-y-4 text-neutral-300 text-sm font-poppins">
+                <p className="text-neutral-400">Spesifikasi konsep, menunggu konfirmasi pengembang.</p>
+                {[
+                  ["Kategori", "Produktivitas"],
+                  ["Fitur utama", "Target, pengingat, dan statistik kebiasaan"],
+                  ["Versi konsep", "1.0.0"],
+                  ["Distribusi", "Google Drive"]
+                ].map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4 border-b border-white/10 pb-3">
+                    <span className="text-neutral-500">{label}</span>
+                    <span className="font-semibold text-white text-right">{value}</span>
+                  </div>
+                ))}
+              </div>
+            ) : <div className="space-y-4 text-neutral-300 text-sm font-poppins">
               <div className="flex justify-between border-b border-white/10 pb-3">
                 <span className="text-neutral-500">Versi</span>
                 <span className="font-semibold text-white">1.0.0</span>
@@ -182,7 +209,7 @@ export function AppsTabSection() {
                 <span className="text-neutral-500">Developer</span>
                 <span className="font-semibold text-white">Bang Eija | Founder MoStu.id</span>
               </div>
-            </div>
+            </div>}
             <div className="mt-8">
               <button onClick={closeModal} className="w-full py-3.5 bg-gradient-to-r from-[#FF5500] to-[#e64a00] hover:from-[#ff661a] hover:to-[#ff5500] text-white font-chivo font-bold rounded-xl text-sm uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#FF5500]/20">
                 Tutup
