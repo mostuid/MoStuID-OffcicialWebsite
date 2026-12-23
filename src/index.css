@@ -12,6 +12,26 @@
   }
 }
 
+@media (max-width: 767px) {
+  .header-brand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(calc(1.5rem - 50cqw), -50%);
+    transition: transform 300ms ease-in-out;
+  }
+
+  .header-brand.is-centered {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-brand {
+    transition: none;
+  }
+}
+
 @layer utilities {
   .grid-bg {
     background-image:

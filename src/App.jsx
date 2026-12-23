@@ -160,42 +160,45 @@ function App() {
   }, [isMobileMenuOpen]);
 
   const [showHeader, setShowHeader] = useState(true);
-  const [isBrandCentered, setIsBrandCentered] = useState(true);
-  const [isHamburgerHidden, setIsHamburgerHidden] = useState(true);
-  const lastScrollY = useRef(0);
+  const [isBrandCentered, setIsBrandCentered] = useState(window.scrollY <= 60);
+  const lastScrollY = useRef(window.scrollY);
   const [isShiny, setIsShiny] = useState(false);
-  const [mouseOpacity, setMouseOpacity] = useState(1);
 
   useEffect(() => {
-    const handleScrollMouse = () => {
-      const currentScroll = window.scrollY;
-      if (currentScroll === 0) {
-        setMouseOpacity(1);
-      } else {
-        const newOpacity = Math.max(0, 1 - currentScroll / 150);
-        setMouseOpacity(newOpacity);
-      }
-    };
-    window.addEventListener("scroll", handleScrollMouse, { passive: true });
-    return () => window.removeEventListener("scroll", handleScrollMouse);
-  }, []);
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
+    let frame = 0;
+    let centered = window.scrollY <= 60;
+    let headerVisible = true;
 
-  useEffect(() => {
-    const handleScroll = () => {
+    const updateHeader = () => {
+      frame = 0;
       const currentScrollY = window.scrollY;
-      const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
-      const isAtPageTop = currentScrollY <= 60;
-      setIsBrandCentered(isMobileViewport && isAtPageTop);
-      setIsHamburgerHidden(isMobileViewport && isAtPageTop);
-      if (currentScrollY > lastScrollY.current && currentScrollY > 60) {
-        setShowHeader(false);
+      if (mobileViewport.matches) {
+        // Separate thresholds prevent repeated changes near the top.
+        const nextCentered = centered ? currentScrollY < 76 : currentScrollY <= 48;
+        if (nextCentered !== centered) {
+          centered = nextCentered;
+          setIsBrandCentered(centered);
+        }
       } else {
-        setShowHeader(true);
+        const nextVisible = currentScrollY <= 60 || currentScrollY < lastScrollY.current;
+        if (nextVisible !== headerVisible) {
+          headerVisible = nextVisible;
+          setShowHeader(headerVisible);
+        }
       }
       lastScrollY.current = currentScrollY;
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateHeader);
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    mobileViewport.addEventListener("change", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      mobileViewport.removeEventListener("change", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -357,7 +360,8 @@ function App() {
             <>
               {/* NAVBAR HEADER */}
               <header
-                className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-[100px] transition-all duration-500 w-[95%] max-w-[80%] translate-y-0 opacity-100 ${showHeader ? "md:translate-y-0 md:opacity-100" : "md:-translate-y-[150%] md:opacity-0"
+                style={{ containerType: "inline-size" }}
+                className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-[100px] transition-[transform,opacity] duration-300 w-[95%] max-w-[80%] translate-y-0 opacity-100 ${showHeader ? "md:translate-y-0 md:opacity-100" : "md:-translate-y-[150%] md:opacity-0"
                   }`}
               >
                 <div className="absolute inset-0 rounded-[100px] bg-gradient-to-r from-[#FF5500]/5 via-white/5 to-[#FF5500]/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(255,85,0,0.08)] overflow-hidden">
@@ -370,7 +374,7 @@ function App() {
                 <div className="relative px-6 md:px-8 py-3 flex justify-end md:justify-between items-center">
                   {/* LOGO */}
                   <div
-                    className={`absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-500 ease-in-out ${isBrandCentered ? "left-1/2 -translate-x-1/2" : "left-6 translate-x-0"} md:static md:translate-x-0 md:translate-y-0 flex items-center gap-2 sm:gap-3 cursor-pointer select-none group`}
+                    className={`header-brand ${isBrandCentered ? "is-centered" : ""} flex items-center gap-2 sm:gap-3 cursor-pointer select-none group`}
                     onClick={() => {
                       ubahTabNavigasi("home");
                     }}
@@ -419,9 +423,9 @@ function App() {
                   {/* TOMBOL MOBILE */}
                   <button
                     onClick={toggleMenu}
-                    className={`md:hidden flex flex-col items-center justify-center gap-[6px] w-8 h-8 bg-transparent border-none cursor-pointer select-none focus:outline-none relative transition-[opacity,transform] duration-500 ease-in-out ${isHamburgerHidden ? "opacity-0 translate-x-2 pointer-events-none" : "opacity-100 translate-x-0"}`}
-                    tabIndex={isHamburgerHidden ? -1 : 0}
-                    aria-hidden={isHamburgerHidden}
+                    className={`md:hidden flex flex-col items-center justify-center gap-[6px] w-8 h-8 bg-transparent border-none cursor-pointer select-none focus:outline-none relative transition-[opacity,transform] duration-300 ease-in-out ${isBrandCentered ? "opacity-0 translate-x-2 pointer-events-none" : "opacity-100 translate-x-0"}`}
+                    tabIndex={isBrandCentered ? -1 : 0}
+                    aria-hidden={isBrandCentered}
                     aria-label="Toggle Menu"
                   >
                     <span className={`block h-[2.5px] bg-[#FF5500] rounded-full ${isMobileMenuOpen
